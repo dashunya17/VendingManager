@@ -1,0 +1,184 @@
+﻿<Window x:Class="VendingManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Личный кабинет франчайзера" Height="900" Width="1400"
+        WindowStartupLocation="CenterScreen"
+        Background="#FFFFFF">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#1E1E1E">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" 
+                           Text="Vending Manager" 
+                           FontSize="22" 
+                           FontWeight="Bold" 
+                           Foreground="White"
+                           Margin="20,30,20,30"/>
+
+                <StackPanel Grid.Row="1" VerticalAlignment="Top">
+                    <Button x:Name="BtnHome" 
+                            Content="🏠 Главная" 
+                            Click="MenuButton_Click"
+                            Tag="Dashboard"
+                            Background="Transparent"
+                            Foreground="#B0B0B0"
+                            FontSize="14"
+                            Padding="15,12"
+                            HorizontalContentAlignment="Left"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Margin="10,5"/>
+
+                    <Button x:Name="BtnMonitor" 
+                            Content="📊 Монитор ТА" 
+                            Click="MenuButton_Click"
+                            Tag="Monitor"
+                            Background="Transparent"
+                            Foreground="#B0B0B0"
+                            FontSize="14"
+                            Padding="15,12"
+                            HorizontalContentAlignment="Left"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Margin="10,5"/>
+
+                    <Button x:Name="BtnAdmin" 
+                            Content="⚙️ Администрирование ТА" 
+                            Click="MenuButton_Click"
+                            Tag="Admin"
+                            Background="Transparent"
+                            Foreground="#B0B0B0"
+                            FontSize="14"
+                            Padding="15,12"
+                            HorizontalContentAlignment="Left"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Margin="10,5"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1" Background="#F5F5F5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="White" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+                <Grid Margin="20,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="🏢" FontSize="28" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="ООО Торговые Автоматы" 
+                                   FontSize="18" 
+                                   FontWeight="Bold" 
+                                   VerticalAlignment="Center"
+                                   Foreground="#333333"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="🇷🇺" FontSize="18" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                        <StackPanel Margin="0,0,15,0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding UserFullName}" FontWeight="Bold" FontSize="13"/>
+                            <TextBlock Text="{Binding UserRole}" FontSize="11" Foreground="#757575"/>
+                        </StackPanel>
+
+                        <Button x:Name="UserButton" 
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Click="UserButton_Click">
+                            <StackPanel Orientation="Horizontal">
+
+                                <Border Width="40" Height="40" 
+                                        Background="#1976D2" 
+                                        CornerRadius="20"
+                                        Margin="0,0,10,0">
+                                    <TextBlock Text="{Binding UserInitials}" 
+                                               Foreground="White" 
+                                               FontWeight="Bold"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               FontSize="16"/>
+                                </Border>
+                                <TextBlock Text="▼" 
+                                           Foreground="#757575" 
+                                           VerticalAlignment="Center"
+                                           FontSize="10"/>
+                            </StackPanel>
+                        </Button>
+
+
+                        <Popup x:Name="UserPopup" 
+                               PlacementTarget="{Binding ElementName=UserButton}"
+                               Placement="Bottom"
+                               StaysOpen="False"
+                               AllowsTransparency="True"
+                               PopupAnimation="Fade">
+                            <Border Background="White" 
+                                    BorderBrush="#E0E0E0" 
+                                    BorderThickness="1" 
+                                    CornerRadius="4"
+                                    Padding="0,8"
+                                    MinWidth="200">
+                                <StackPanel>
+                                    <Button Content="👤 Мой профиль" 
+                                            Click="MenuItem_Click"
+                                            Tag="Profile"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Padding="15,8"
+                                            HorizontalContentAlignment="Left"
+                                            Cursor="Hand"/>
+                                    <Button Content="📋 Мои сессии" 
+                                            Click="MenuItem_Click"
+                                            Tag="Sessions"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Padding="15,8"
+                                            HorizontalContentAlignment="Left"
+                                            Cursor="Hand"/>
+                                    <Separator Margin="10,5"/>
+                                    <Button Content="🚪 Выход" 
+                                            Click="MenuItem_Click"
+                                            Tag="Logout"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Padding="15,8"
+                                            HorizontalContentAlignment="Left"
+                                            Cursor="Hand"/>
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <ContentControl Grid.Row="1" 
+                            Content="{Binding CurrentPage}"
+                            Margin="20"/>
+        </Grid>
+
+        <StackPanel x:Name="NotificationContainer" 
+                    Grid.Column="1"
+                    Grid.RowSpan="2"
+                    VerticalAlignment="Top" 
+                    HorizontalAlignment="Right" 
+                    Margin="0,10,10,0" 
+                    Panel.ZIndex="999"/>
+    </Grid>
+</Window>
